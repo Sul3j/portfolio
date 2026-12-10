@@ -192,6 +192,58 @@
         }
     }
 
+    &__kicker { display: none; }
+
+    // Pierwszy projekt ze zdjęciem: karta na całą szerokość, zrzut po lewej
+    &--featured {
+        grid-column: 1 / -1;
+
+        .pcard__browser { width: 86%; }
+        .pcard__title { font-size: 1.7rem; }
+        .pcard__desc { font-size: 1.02rem; }
+
+        .pcard__kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-bottom: 0.8rem;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--accent);
+
+            i { font-size: 0.7rem; }
+        }
+
+        @media (min-width: 900px) {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+
+            .pcard__cover {
+                aspect-ratio: auto;
+                min-height: 420px;
+                place-items: center;
+                border-bottom: 0;
+                border-right: 1px solid var(--border);
+            }
+
+            .pcard__browser {
+                width: 88%;
+                margin: 2.5rem 0;
+                border-radius: 0.7rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+                box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.85), 0 0 60px -30px rgba(74, 197, 170, 0.45);
+
+                img { aspect-ratio: 16 / 10; }
+            }
+
+            .pcard__body { padding: 2.5rem 2.25rem; justify-content: center; }
+            .pcard__title { font-size: 2rem; }
+            .pcard__desc { flex: 0 0 auto; margin-bottom: 1.6rem; }
+        }
+    }
+
     &--skeleton {
         .pcard__cover::after { display: none; }
         .pcard__cover, .pcard__body span { background: linear-gradient(90deg, #111819 25%, #18211f 50%, #111819 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite linear; }
