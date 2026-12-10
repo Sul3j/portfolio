@@ -6,10 +6,8 @@ class ProjectImageSerializer(serializers.ModelSerializer):
     image = serializers.SerializerMethodField()
 
     def get_image(self, obj):
-        request = self.context.get('request')
-        if obj.image and request:
-            return request.build_absolute_uri(obj.image.url)
-        return None
+        # Względny adres: za dwoma proxy build_absolute_uri dawał http://
+        return obj.image.url if obj.image else None
 
     class Meta:
         model = ProjectImage
@@ -17,9 +15,15 @@ class ProjectImageSerializer(serializers.ModelSerializer):
 
 
 class ProjectListSerializer(serializers.ModelSerializer):
+    cover = serializers.SerializerMethodField()
+
+    def get_cover(self, obj):
+        first = obj.images.first()
+        return first.image.url if first and first.image else None
+
     class Meta:
         model = Project
-        fields = ['id', 'title', 'slug', 'short_description', 'technologies', 'preview_url', 'github_url']
+        fields = ['id', 'title', 'slug', 'short_description', 'technologies', 'preview_url', 'github_url', 'cover']
 
 
 class ProjectDetailSerializer(serializers.ModelSerializer):

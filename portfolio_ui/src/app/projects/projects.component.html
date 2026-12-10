@@ -26,9 +26,13 @@
 
         <div class="projects__grid" *ngIf="!loading && !error && projects.length">
             <article class="card-x pcard" *ngFor="let p of projects; let i = index" [appReveal]="(i % 3) * 100">
-                <a [routerLink]="['/projects', p.slug]" class="pcard__cover" [attr.aria-label]="p.title">
+                <a [routerLink]="['/projects', p.slug]" class="pcard__cover" [class.pcard__cover--shot]="p.cover" [attr.aria-label]="p.title">
                     <span class="pcard__index">{{ (i + 1).toString().padStart(2, '0') }}</span>
-                    <span class="pcard__mono">{{ p.title.charAt(0) }}</span>
+                    <span class="pcard__browser" *ngIf="p.cover">
+                        <span class="pcard__bar"><i></i><i></i><i></i></span>
+                        <img [src]="p.cover" [alt]="p.title" loading="lazy" />
+                    </span>
+                    <span class="pcard__mono" *ngIf="!p.cover">{{ p.title.charAt(0) }}</span>
                     <i class="fa-solid fa-arrow-right pcard__arrow"></i>
                 </a>
 

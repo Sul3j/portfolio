@@ -40,6 +40,7 @@
 
         .pcard__mono { transform: scale(1.08) rotate(-4deg); }
         .pcard__arrow { opacity: 1; transform: rotate(-45deg); }
+        .pcard__browser { transform: translateY(-6px) scale(1.02); }
     }
 
     &__cover {
@@ -62,6 +63,34 @@
             background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
             background-size: 14px 14px;
         }
+    }
+
+    // Zrzut ekranu w ramce przeglądarki (gdy projekt ma zdjęcia)
+    &__cover--shot { place-items: end center; }
+
+    &__browser {
+        position: relative;
+        z-index: 1;
+        width: 78%;
+        margin-bottom: -1px;
+        border-radius: 0.6rem 0.6rem 0 0;
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-bottom: 0;
+        box-shadow: 0 -10px 40px -10px rgba(0, 0, 0, 0.7);
+        transition: transform 0.6s var(--ease);
+
+        img { display: block; width: 100%; aspect-ratio: 16 / 9.4; object-fit: cover; object-position: top; }
+    }
+
+    &__bar {
+        display: flex;
+        gap: 0.3rem;
+        padding: 0.4rem 0.55rem;
+        background: #1a2322;
+
+        i { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: rgba(255, 255, 255, 0.25); }
     }
 
     &__mono {

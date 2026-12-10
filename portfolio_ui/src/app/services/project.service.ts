@@ -11,6 +11,7 @@ export interface ProjectCard {
   technologies: string[];
   preview_url: string;
   github_url: string;
+  cover?: string | null;
 }
 
 export interface ProjectImage {
