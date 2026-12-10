@@ -1,22 +1,24 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import { environment } from '../../environments/environment';
+import { RevealDirective } from '../shared/reveal.directive';
+import { CONTACT_EMAIL, SOCIALS } from '../shared/socials';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, RevealDirective],
   templateUrl: './contact.component.html',
   styleUrls: ['./contact.component.scss']
 })
 export class ContactComponent {
   contactForm: FormGroup;
-  successMessage: string = '';
-  errorMessage: string = '';
+  sending = false;
+  email = CONTACT_EMAIL;
+  socials = SOCIALS.filter((s) => s.label !== 'E-mail');
 
   constructor(private fb: FormBuilder, private http: HttpClient, private toastr: ToastrService) {
     this.contactForm = this.fb.group({
@@ -27,20 +29,28 @@ export class ContactComponent {
     });
   }
 
+  invalid(name: string): boolean {
+    const c = this.contactForm.get(name);
+    return !!c && c.invalid && c.touched;
+  }
+
   sendEmail() {
-    if (this.contactForm.invalid) return;
+    if (this.contactForm.invalid) {
+      this.contactForm.markAllAsTouched();
+      this.toastr.warning('Uzupełnij wszystkie pola formularza.');
+      return;
+    }
+    this.sending = true;
 
     this.http.post(`${environment.apiUrl}/contact/`, this.contactForm.value).subscribe({
       next: () => {
-        this.successMessage = 'Wiadomość wysłana pomyślnie!';
-        this.errorMessage = '';
+        this.sending = false;
         this.contactForm.reset();
-        this.toastr.success(this.successMessage);
+        this.toastr.success('Dzięki! Wiadomość została wysłana.');
       },
       error: () => {
-        this.errorMessage = 'Błąd podczas wysyłania wiadomości!';
-        this.successMessage = '';
-        this.toastr.error(this.errorMessage);
+        this.sending = false;
+        this.toastr.error('Nie udało się wysłać wiadomości. Spróbuj ponownie.');
       }
     });
   }

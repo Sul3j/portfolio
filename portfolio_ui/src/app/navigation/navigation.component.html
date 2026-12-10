@@ -1,45 +1,29 @@
+<header class="nav" [class.nav--scrolled]="scrolled" [class.nav--open]="isMenuOpen">
+    <div class="nav__bar">
+        <a [routerLink]="['/']" fragment="header" class="nav__logo" (click)="closeMenu()" aria-label="Strona główna">
+            <span class="nav__logo-mark">SS</span>
+            <span class="nav__logo-text">sulejczak<span>.com</span></span>
+        </a>
 
-<nav class="navbar" [class.active]="isMenuOpen">
-    <div class="navbar__container">
-        <div class="navbar__logo">
-            <a [routerLink]="['/']"><i class="fa-solid fa-code"></i></a>
-        </div>
-
-        <ul class="navbar__menu">
-            <li class="navbar__item">
-                <a [routerLink]="['/']" fragment="about" class="navbar__link">O mnie</a>
-            </li>
-            <li class="navbar__item">
-                <a [routerLink]="['/']" fragment="technologies" class="navbar__link">Technologie</a>
-            </li>
-            <li class="navbar__item">
-                <a [routerLink]="['/']" fragment="projects" class="navbar__link">Projekty</a>
-            </li>
-            <li class="navbar__item">
-                <a [routerLink]="['/']" fragment="contact" class="navbar__link navbar__link--special">Kontakt</a>
-            </li>
-        </ul>
-    </div>
-</nav>
-
-<button class="navbar__hamburger"
-        (click)="toggleMenu()"
-        [class.active]="isMenuOpen"
-        aria-label="Menu">
-    <i class="fa-solid" [class.fa-bars]="!isMenuOpen" [class.fa-xmark]="isMenuOpen"></i>
-</button>
-
-<div class="menu-overlay"
-    [class.active]="isMenuOpen"
-    (click)="isMenuOpen = false"></div>
-
-<div class="navbar__mobile" [class.active]="isMenuOpen">
-    <div class="navbar__mobile-content">
-        <nav class="navbar__mobile-nav">
-            <a [routerLink]="['/']" fragment="about" class="navbar__mobile-link" (click)="closeMenu()">O mnie</a>
-            <a [routerLink]="['/']" fragment="technologies" class="navbar__mobile-link" (click)="closeMenu()">Technologie</a>
-            <a [routerLink]="['/']" fragment="projects" class="navbar__mobile-link" (click)="closeMenu()">Projekty</a>
-            <a [routerLink]="['/']" fragment="contact" class="navbar__mobile-link navbar__mobile-link--special" (click)="closeMenu()">Kontakt</a>
+        <nav class="nav__menu" aria-label="Główna nawigacja">
+            <a *ngFor="let l of links" [routerLink]="['/']" [fragment]="l.id"
+               class="nav__link" [class.is-active]="active === l.id">{{ l.label }}</a>
         </nav>
+
+        <a [routerLink]="['/']" fragment="contact" class="nav__cta">
+            Kontakt <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <button class="nav__toggle" type="button" (click)="toggleMenu()"
+                [attr.aria-expanded]="isMenuOpen" aria-label="Menu">
+            <span></span><span></span>
+        </button>
     </div>
-</div>
+
+    <nav class="nav__mobile" aria-label="Menu mobilne">
+        <a *ngFor="let l of allLinks; let i = index" [routerLink]="['/']" [fragment]="l.id"
+           class="nav__mobile-link" [style.--i]="i" (click)="closeMenu()">
+            <span>0{{ i + 1 }}</span>{{ l.label }}
+        </a>
+    </nav>
+</header>

@@ -1,7 +1,31 @@
 <footer class="footer">
-    <div class="container">
-        <div class="footer__content">
-            <p class="footer__text">&copy; 2025 Wszelkie prawa zastrzeżone</p>
+    <div class="container footer__inner">
+        <div class="footer__brand">
+            <span class="footer__mark">SS</span>
+            <div>
+                <strong>Szymon Sulejczak</strong>
+                <span>Programista i nauczyciel informatyki</span>
+            </div>
         </div>
+
+        <nav class="footer__nav" aria-label="Stopka">
+            <a [routerLink]="['/']" fragment="about">O mnie</a>
+            <a [routerLink]="['/']" fragment="technologies">Technologie</a>
+            <a [routerLink]="['/']" fragment="projects">Projekty</a>
+            <a [routerLink]="['/']" fragment="contact">Kontakt</a>
+        </nav>
+
+        <div class="footer__socials">
+            <a *ngFor="let s of socials" [href]="s.link" target="_blank" rel="noopener" [attr.aria-label]="s.label" [title]="s.label">
+                <i [class]="s.icon"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="container footer__bottom">
+        <span>&copy; {{ year }} Szymon Sulejczak. Wszelkie prawa zastrzeżone.</span>
+        <a [routerLink]="['/']" fragment="header" class="footer__top">
+            Do góry <i class="fa-solid fa-arrow-up"></i>
+        </a>
     </div>
 </footer>

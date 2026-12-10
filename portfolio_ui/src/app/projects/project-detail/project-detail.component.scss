@@ -1,6 +1,6 @@
 .detail {
     min-height: 100vh;
-    background: linear-gradient(45deg, #0a0a0a, #1a1a1a);
+    background: var(--bg);
     color: #fff;
 
     &__state {
@@ -32,8 +32,8 @@
     }
 
     &__hero {
-        padding: 5rem 0 3rem;
-        background: linear-gradient(180deg, rgba(74, 197, 170, 0.05) 0%, transparent 100%);
+        padding: 8.5rem 0 3rem;
+        background: radial-gradient(90% 120% at 80% 0%, rgba(74, 197, 170, 0.12) 0%, transparent 60%);
         border-bottom: 1px solid rgba(74, 197, 170, 0.1);
 
         .container {
@@ -364,7 +364,7 @@
     }
 
     @media (max-width: 768px) {
-        &__hero { padding: 4rem 0 2rem; }
+        &__hero { padding: 7rem 0 2rem; }
 
         &__gallery-grid {
             grid-template-columns: 1fr;

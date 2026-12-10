@@ -1,37 +1,83 @@
 .footer {
-    background: linear-gradient(45deg, #0a0a0a, #1a1a1a);
-    padding: 2rem 0;
-    border-top: 1px solid rgba(74, 197, 170, 0.1);
-    position: relative;
-    overflow: hidden;
+    background: #050707;
+    border-top: 1px solid var(--border);
+    padding: 3rem 0 1.5rem;
 
-    &__content {
-        text-align: center;
-        max-width: 800px;
-        margin: 0 auto;
+    &__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--border);
     }
 
-    &__text {
-        color: rgba(255, 255, 255, 0.7);
-        font-size: 1.1rem;
-        margin-bottom: 0.5rem;
-        font-weight: 300;
+    &__brand {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+
+        strong { display: block; color: #fff; font-size: 1rem; }
+        span { font-size: 0.85rem; color: var(--faint); }
     }
 
-    @media (max-width: 768px) {
-        padding: 2rem 0;
-        
-        &__text {
-            font-size: 1rem;
+    &__mark {
+        width: 2.6rem;
+        height: 2.6rem;
+        display: grid;
+        place-items: center;
+        border-radius: 0.75rem;
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #04110e;
+        background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    }
+
+    &__nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.6rem;
+
+        a { color: var(--muted); text-decoration: none; font-size: 0.92rem; transition: color 0.2s; }
+        a:hover { color: #fff; }
+    }
+
+    &__socials {
+        display: flex;
+        gap: 0.5rem;
+
+        a {
+            width: 2.4rem;
+            height: 2.4rem;
+            display: grid;
+            place-items: center;
+            border-radius: 0.7rem;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            text-decoration: none;
+            transition: all 0.2s;
+
+            &:hover { color: #04110e; background: var(--accent); border-color: var(--accent); }
         }
     }
 
-    @media (max-width: 480px) {
-        padding: 1.5rem 0;
-        
-        &__text {
-            font-size: 0.9rem;
-            line-height: 1.4;
-        }
+    &__bottom {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding-top: 1.5rem;
+        font-size: 0.82rem;
+        color: var(--faint);
+    }
+
+    &__top {
+        color: var(--muted);
+        text-decoration: none;
+
+        i { margin-left: 0.3rem; font-size: 0.75rem; transition: transform 0.25s var(--ease); }
+        &:hover { color: var(--accent); i { transform: translateY(-3px); } }
     }
 }

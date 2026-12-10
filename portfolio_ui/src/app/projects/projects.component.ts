@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { RevealDirective } from '../shared/reveal.directive';
 import { ProjectService, ProjectCard } from '../services/project.service';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, RevealDirective],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss'
 })

@@ -1,55 +1,61 @@
-<section class="projects" id="projects">
+<section class="section projects" id="projects">
     <div class="container">
-        <h2 class="projects__heading projects__heading--center">Projekty i realizacje</h2>
-
-        <div *ngIf="loading" class="projects__status">
-            <p>Ładowanie projektów...</p>
+        <div class="section-head" appReveal>
+            <span class="eyebrow">03 / projekty</span>
+            <h2 class="section-title">Projekty i <em>realizacje</em></h2>
+            <p class="section-lead">Wybrane aplikacje i strony, nad którymi pracowałem.</p>
         </div>
 
-        <div *ngIf="error" class="projects__status projects__status--error">
-            <p>Nie udało się załadować projektów.</p>
+        <div class="projects__grid" *ngIf="loading">
+            <div class="card-x pcard pcard--skeleton" *ngFor="let s of [1, 2, 3]">
+                <div class="pcard__cover"></div>
+                <div class="pcard__body"><span></span><span></span><span></span></div>
+            </div>
         </div>
 
-        <div class="row g-4" *ngIf="!loading && !error">
-            <div class="col-12 col-md-6 col-lg-4" *ngFor="let project of projects">
-                <div class="projects__card">
-                    <div class="projects__glare"></div>
-                    <div class="projects__dots"></div>
-                    <div class="projects__content">
-                        <div class="projects__badge">
-                            <i class="fa-solid fa-code"></i>
-                        </div>
-                        <h3 class="projects__title">{{ project.title }}</h3>
-                        <p class="projects__description">{{ project.short_description }}</p>
-                        <div class="projects__tech-list">
-                            <span class="projects__tech-badge" *ngFor="let tech of project.technologies">{{ tech }}</span>
-                        </div>
-                        <div class="projects__links">
-                            <a [routerLink]="['/projects', project.slug]" class="projects__link projects__link--detail">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                    <circle cx="12" cy="12" r="3"></circle>
-                                </svg>
-                                Szczegóły
+        <div class="card-x projects__empty" *ngIf="!loading && (error || projects.length === 0)" appReveal>
+            <div class="icon-box"><i class="fa-solid" [class.fa-triangle-exclamation]="error" [class.fa-hammer]="!error"></i></div>
+            <div>
+                <h3>{{ error ? 'Nie udało się załadować projektów' : 'Projekty są w drodze' }}</h3>
+                <p>{{ error ? 'Spróbuj odświeżyć stronę za chwilę.' : 'Pracuję nad opisami realizacji. Do tego czasu kod moich projektów znajdziesz na GitHubie.' }}</p>
+            </div>
+            <a href="https://github.com/Sul3j" target="_blank" rel="noopener" class="btn-x btn-x--ghost">
+                <i class="fab fa-github"></i> Mój GitHub
+            </a>
+        </div>
+
+        <div class="projects__grid" *ngIf="!loading && !error && projects.length">
+            <article class="card-x pcard" *ngFor="let p of projects; let i = index" [appReveal]="(i % 3) * 100">
+                <a [routerLink]="['/projects', p.slug]" class="pcard__cover" [attr.aria-label]="p.title">
+                    <span class="pcard__index">{{ (i + 1).toString().padStart(2, '0') }}</span>
+                    <span class="pcard__mono">{{ p.title.charAt(0) }}</span>
+                    <i class="fa-solid fa-arrow-right pcard__arrow"></i>
+                </a>
+
+                <div class="pcard__body">
+                    <h3 class="pcard__title">
+                        <a [routerLink]="['/projects', p.slug]">{{ p.title }}</a>
+                    </h3>
+                    <p class="pcard__desc">{{ p.short_description }}</p>
+                    <div class="pcard__tags">
+                        <span class="chip" *ngFor="let t of p.technologies">{{ t }}</span>
+                    </div>
+
+                    <div class="pcard__links">
+                        <a [routerLink]="['/projects', p.slug]" class="pcard__more">
+                            Szczegóły <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <span class="pcard__ext">
+                            <a *ngIf="p.preview_url" [href]="p.preview_url" target="_blank" rel="noopener" title="Demo" aria-label="Demo">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             </a>
-                            <a *ngIf="project.preview_url" [href]="project.preview_url" class="projects__link projects__link--preview" target="_blank" rel="noopener">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                    <polyline points="15 3 21 3 21 9"></polyline>
-                                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                                </svg>
-                                Demo
+                            <a *ngIf="p.github_url" [href]="p.github_url" target="_blank" rel="noopener" title="Kod źródłowy" aria-label="Kod źródłowy">
+                                <i class="fab fa-github"></i>
                             </a>
-                            <a *ngIf="project.github_url" [href]="project.github_url" class="projects__link projects__link--github" target="_blank" rel="noopener">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                                </svg>
-                                Kod
-                            </a>
-                        </div>
+                        </span>
                     </div>
                 </div>
-            </div>
+            </article>
         </div>
     </div>
 </section>

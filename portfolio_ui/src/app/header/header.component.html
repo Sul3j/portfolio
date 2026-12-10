@@ -1,31 +1,78 @@
-<section class="header" id="header">
-    <div class="header__container">
-        <div class="header__row">
-            <div class="header__content">
-                <h1 class="header__title">
-                    Witaj na mojej stronie
-                    <span class="header__subtitle">Cieszę się, że tu jesteś</span>
-                </h1>
-                
-                <p class="header__lead">
-                    Nazywam się Szymon Sulejczak. Jestem programistą oraz nauczycielem przedmiotów informatycznych.
-                </p>
+<section class="hero" id="header">
+    <div class="bg-grid"></div>
+    <div class="glow hero__glow hero__glow--a"></div>
+    <div class="glow hero__glow hero__glow--b"></div>
 
-                <div class="header__cta">
-                    <a href="#about" class="header__button header__button--primary">O mnie</a>
-                    <a href="#contact" class="header__button header__button--secondary">Kontakt</a>
+    <div class="container hero__inner">
+        <div class="hero__content">
+            <p class="hero__tag" appReveal>
+                <span class="hero__pulse"></span>
+                Programista · Nauczyciel informatyki
+            </p>
+
+            <h1 class="hero__title" appReveal="80">
+                Cześć, jestem<br>
+                <span class="hero__name">Szymon Sulejczak</span>
+            </h1>
+
+            <p class="hero__lead" appReveal="160">
+                Tworzę nowoczesne aplikacje internetowe w&nbsp;Django i&nbsp;Angularze,
+                a&nbsp;w&nbsp;szkole uczę programowania, baz danych i&nbsp;technologii webowych.
+            </p>
+
+            <div class="hero__cta" appReveal="240">
+                <a [routerLink]="['/']" fragment="projects" class="btn-x btn-x--primary">
+                    Zobacz projekty <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a [routerLink]="['/']" fragment="contact" class="btn-x btn-x--ghost">
+                    Napisz do mnie
+                </a>
+            </div>
+
+            <div class="hero__meta" appReveal="320">
+                <div class="hero__stat">
+                    <strong>{{ years }}+</strong>
+                    <span>lat tworzenia<br>stron i aplikacji</span>
                 </div>
-
-                <div class="header__social">
-                    <a *ngFor="let social of socials" 
-                       [href]="social.link" 
-                       class="header__social-icon"
-                       target="_blank" 
-                       rel="noopener">
-                        <i [class]="social.icon"></i>
+                <div class="hero__divider"></div>
+                <div class="hero__socials">
+                    <a *ngFor="let s of socials" [href]="s.link" class="hero__social"
+                       target="_blank" rel="noopener" [attr.aria-label]="s.label" [title]="s.label">
+                        <i [class]="s.icon"></i>
                     </a>
                 </div>
             </div>
         </div>
+
+        <div class="hero__visual" appReveal="200">
+            <div class="code">
+                <div class="code__bar">
+                    <span class="code__dot"></span><span class="code__dot"></span><span class="code__dot"></span>
+                    <span class="code__file"><i class="devicon-typescript-plain"></i> szymon.ts</span>
+                </div>
+<pre class="code__body"><code><span class="ln">1</span><span class="k">const</span> <span class="v">szymon</span> = &#123;
+<span class="ln">2</span>  rola: [<span class="s">'Web Developer'</span>, <span class="s">'Nauczyciel'</span>],
+<span class="ln">3</span>  stack: [<span class="s">'Django'</span>, <span class="s">'Angular'</span>, <span class="s">'TypeScript'</span>],
+<span class="ln">4</span>  uczę: [<span class="s">'Bazy danych'</span>, <span class="s">'Python'</span>, <span class="s">'Web'</span>],
+<span class="ln">5</span>  kodujęOd: <span class="n">2020</span>,
+<span class="ln">6</span>  uczęOd: <span class="n">2024</span>,
+<span class="ln">7</span>&#125;;
+<span class="ln">8</span>
+<span class="ln">9</span><span class="v">szymon</span>.<span class="f">zbuduj</span>(<span class="s">'Twój pomysł'</span>);<span class="cursor"></span></code></pre>
+            </div>
+
+            <div class="hero__badge hero__badge--top">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <div><strong>ZST Mikołów</strong><span>nauczyciel od 2024</span></div>
+            </div>
+            <div class="hero__badge hero__badge--bottom">
+                <i class="fa-solid fa-code-branch"></i>
+                <div><strong>Freelance</strong><span>od 2020</span></div>
+            </div>
+        </div>
     </div>
+
+    <a [routerLink]="['/']" fragment="about" class="hero__scroll" aria-label="Przewiń dalej">
+        <span></span>
+    </a>
 </section>
